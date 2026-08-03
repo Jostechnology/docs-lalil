@@ -1,0 +1,225 @@
+{
+  "main": {
+    "id": "c5d9d0becdaa04e8",
+    "type": "split",
+    "children": [
+      {
+        "id": "e9f2f79005daa32a",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "b407ad27a823b8b0",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "03-Design-Decisions/ADR-021 — Fulfilment Relocates Stock by Transfer; FG Issues Out at Delivery, Extras Land in the Warehouse.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "ADR-021 — Fulfilment Relocates Stock by Transfer; FG Issues Out at Delivery, Extras Land in the Warehouse"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "cf23b2b0f1dc8791",
+    "type": "split",
+    "children": [
+      {
+        "id": "23271f93a3a8e521",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "5c8c10da31b0883b",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "e1977ddffdb216a0",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "1bc0f23c22c5272f",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "f4f0dc0dc1f8a38d",
+    "type": "split",
+    "children": [
+      {
+        "id": "e7f4857c09557d6c",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "df64f4fc3998e754",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "04-Data-Models/Model — Order to Spawn Cut Chain.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks for Model — Order to Spawn Cut Chain"
+            }
+          },
+          {
+            "id": "682502bc76cfced1",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "04-Data-Models/Model — Order to Spawn Cut Chain.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links from Model — Order to Spawn Cut Chain"
+            }
+          },
+          {
+            "id": "8c1872254aa14c95",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "e9a6591c49071503",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "562d02c539e4a7cb",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "04-Data-Models/Model — Order to Spawn Cut Chain.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline of Model — Order to Spawn Cut Chain"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "b407ad27a823b8b0",
+  "lastOpenFiles": [
+    "01-Architecture/Production/Fulfilment Relocation Build Plan (ADR-011 step 3 → 021 → 025).md",
+    "03-Design-Decisions/ADR-025 — Stock Coverage Is a Promise; It Must Be Reserved by a Pick, Not Merely Netted.md",
+    "03-Design-Decisions/ADR-021 — Fulfilment Relocates Stock by Transfer; FG Issues Out at Delivery, Extras Land in the Warehouse.md",
+    "01-Architecture/Production/Release Test Plan — 2026-07-27.md",
+    "01-Architecture/Production/Extensibility Fix Plan.md",
+    "03-Design-Decisions/ADR-024 — FG Assignment and Posting Key on the Run, Not the Order.md",
+    "03-Design-Decisions/ADR-023 — The Demand Names Its Commissioning Document Polymorphically; Readers Dispatch on a Registry.md",
+    "03-Design-Decisions/ADR-022 — Component Demand Explodes From Planned Production, Not From the Netted Remainder.md",
+    "01-Architecture/Production/Extensibility Audit — 2026-07-26.md",
+    "ADR-001 — Production Run Is the Production  Ledger.md",
+    "03-Design-Decisions/ADR-012 — A Demand Cannot Be Over-Committed; Excess Is the Extra Path.md",
+    "03-Design-Decisions/ADR-013 — One Production Projection; Qty and Status Read Through a Single Batched Service.md",
+    "03-Design-Decisions/ADR-014 — Spawn Cultivation Is a LAB Run; Serial WIP Output Is Lot-Finalized.md",
+    "03-Design-Decisions/ADR-015 — Cost Is Derived From the Ledger; Only Purchase Cost Is Stored, Cache When Proven.md",
+    "03-Design-Decisions/ADR-016 — System Settings Are a Single-Tenant Key-Value Catalog; Values Are Effective-Dated.md",
+    "03-Design-Decisions/ADR-017 — Transfer Is Cost-Neutral; Adjustments Are Derived Gain-Loss Lines Valued at Lot Cost.md",
+    "03-Design-Decisions/ADR-018 — LAB Work Is Ordered Through a LabOrder; Gated Stages Cannot Be Opened Directly.md",
+    "03-Design-Decisions/ADR-019 — Lot and Serial Names Come From the One Number-Series Engine; Supplier Batches Are Kept, Not Renamed.md",
+    "03-Design-Decisions/ADR-020 — Stage Work Is Gated by a Per-Stage Qualification List; Empty Means Open.md",
+    "01-Architecture/Production/Production assignment rule.md",
+    "01-Architecture/Production/Production Stage Model.md",
+    "01-Architecture/Production/Production Status (derived).md",
+    "01-Architecture/Production/Spawn Flow.md",
+    "03-Design-Decisions/ADR-011 — The Scan Is a QR Handle; Produce Status Is Derived, Fulfilment Status Is Stored on the Entity.md",
+    "01-Architecture/Production/Cost Build Plan (ADR-015 016).md",
+    "04-Data-Models/Model — Cost.md",
+    "03-Design-Decisions/ADR-004 — Demand May Be Satisfied From Stock Via Picking, Not Only Production.md.tmp.89007.a0cbf188ad00",
+    "05-Module-Integrations",
+    "04-Data-Models",
+    "03-Design-Decisions",
+    "02-Domain-Concepts",
+    "01-Architecture/Production-Run",
+    "01-Architecture/Order-Mgmt",
+    "01-Architecture/Inventory",
+    "01-Architecture/Cost-Ledger",
+    "01-Architecture"
+  ]
+}
