@@ -191,6 +191,40 @@ Investigated against `lalil_dev` on 2026-07-27. **§2's premise that the two mec
 3. **Release on re-plan.** Removing an order line from a confirmed production already deletes its un-exercised runs; it must also cancel its picks and return the stock from `COMMITTED`.
 4. **Existing stranded lines.** Production 38 and any like it have a committed order line with no run and no pick. Out of scope by decision — new work is fixed, history is not backfilled.
 
+## Amendment 2026-09-05 — Order-FG netting is ALL-OR-NOTHING (A′); partial coverage is no longer auto-split
+
+The original decision netted an order FG's on-hand *partially*: a line covered 3-of-10 was confirmed
+as a run of 7 **and** an automatic reservation of 3. In practice that silent make-vs-take split was
+the wrong default — a planner confirming a *produce* order did not ask the system to carve part of it
+off to stock, and the split was invisible on the worksheet (the row showed only `committed` as
+"หักแล้ว", not the on-hand it had quietly netted). Superseded as follows:
+
+- **An order FG nets on-hand ALL-OR-NOTHING.** *Full* coverage still reserves and the order ships
+  from stock (this ADR's core promise, and the ADR-032 stock-dispatch trigger — kept). *Partial*
+  coverage nets **nothing**: confirm produces the FULL order and reserves nothing. WIP/raw keep
+  partial netting (correct MRP — don't re-make / re-buy what you have).
+- **Partial satisfy-from-stock is now EXPLICIT**, raised on the demand row in the cockpit drawer as a
+  `PRODUCTION_DEMAND` pick. It reserves through the SAME machinery (auto-approve policy → COMMITTED →
+  `production_reservation_service`, reversal on re-plan) — only the *automatic* pass at confirm for
+  the partial case is gone. `_reserve_covered_demands` still runs and still reserves the full-cover
+  case.
+- **Open Question 1 (run + pick together fill one demand under the ADR-012 cap)** is unchanged and
+  still holds — it is now exercised via the explicit pick rather than the auto-split.
+
+Implementation: `mrp_service.build_llc_plan` order-FG branch (`avail = on_hand if on_hand ≥ gross
+else 0`), mirrored in the FE `computeLLC`. Tests:
+`test_adr025_confirm_creates_picks` (full-cover unchanged; partial-cover produces full).
+
+**Picking against a covered demand (opt-in run-shrink).** Because a partial produce order now plans
+its full remaining, a covered demand has nothing left to reserve — so the drawer's satisfy-from-stock
+pick can *reclaim* from the open run. A `PRODUCTION_DEMAND` pick carrying `shrink_runs_to_fit` frees
+the shortfall by shrinking (or cancelling) the demand's DRAFT, unstarted runs
+(`production_run_service.free_demand_capacity`) and then re-checks the ADR-012 cap. The shrink is
+committed before the document-number step (which rolls the session back under the no-format fallback,
+the same guard the reserve pass uses). Without the flag the cap stands as-is, so no other caller ever
+loses a run. This keeps "produce full by default, take from stock explicitly" while letting the take
+reduce the make in one action.
+
 ## Related
 
 [[ADR-004 — Demand May Be Satisfied From Stock Via Picking, Not Only Production]] · [[ADR-005 — Demand Is the Fulfilment Account; Runs and Picks Are Contributions]] · [[ADR-003 — MRP Uses Low-Level-Code Aggregation; Planner Is a Flat Per-Item Worksheet]] · [[ADR-007 — Planning Is Iterative Until a Line Is Exercised; the Exercised Lock]] · [[ADR-008 — Iterative Planning Runs on a Draft-Phase Production]] · [[ADR-012 — A Demand Cannot Be Over-Committed; Excess Is the Extra Path]] · [[Extensibility Audit — 2026-07-26]] · [[Extensibility Fix Plan]]

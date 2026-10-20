@@ -6,6 +6,9 @@
 > picking from stock (`PickingRequest`), and track it to finished/stored/delivered goods — `ProductionDemand`
 > is the fulfilment account; the `StockMovement` ledger is the single truth.
 
+> New reader? Start at [[Essential Flows]] — the one-screen glossary + the four flow docs
+> (Order & Fulfilment, BoM & MRP, Worker & Console, Inventory & Stock).
+
 ## Context
 
 Production is the platform's centre of gravity. It grew several subsystems (MRP, stages, runs, worker scanning, spawn, status) that each solved a slice but drifted apart — most damagingly into two completion engines writing produced qty + status independently (see [[ADR-002 — Worker Work Posts via One Interface; Status Is a Projection]]). The current design consolidates everything onto one ledger.

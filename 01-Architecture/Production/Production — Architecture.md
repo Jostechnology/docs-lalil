@@ -2,7 +2,7 @@
 
 #module/production #status/active
 
-> The full current-state architecture of Production: how an Order (or an Extra) becomes a netted plan, gets **produced** or **satisfied from stock**, and is tracked to finished/stored/delivered goods. This is the authoritative reference — the ADRs hold the *why*, the focused notes ([[Production Stage Model]], [[Production Status (derived)]], [[Spawn Flow]]) hold the depth. Read [[Model — Production Ledger]] for the data spine first.
+> The full current-state architecture of Production: how an Order (or an Extra) becomes a netted plan, gets **produced** or **satisfied from stock**, and is tracked to finished/stored/delivered goods. This is the depth reference — the ADRs hold the *why*, the focused notes ([[Production Stage Model]], [[Production Status (derived)]], [[Spawn Flow]]) hold more. For the one-screen essential flows + glossary, start at [[Essential Flows]]. Read [[Model — Production Ledger]] for the data spine first.
 
 ## The spine
 
@@ -68,6 +68,15 @@ A `ProductionRun` produces qty of an item toward its demand. `run.produced = Σ 
 - Every produce document posts through **one interface** ([[ADR-002 — Worker Work Posts via One Interface; Status Is a Projection]]); produced FG and consumed BoM are `StockMovement`s tagged `ref=(PRODUCTION_RUN, run_id)` — the CONSUME legs carry the **lot/serial of materials used** (run-anchored material genealogy; no detail table).
 - Output **parks at the stage floor**, not `WH-MAIN` ([[ADR-006 — Produced Output Parks at the Stage Floor; Transfer Is Manual]]).
 
+> **Fulfilment relocation is now built (supersedes the old §6 warning).** FG no longer issues out
+> location-agnostically at packing. Packing **transfers** FG floor → STAGING (`PACKED`); the single
+> stock exit (ISSUE OUT) is at **DELIVERED**; extras transfer to `WH-MAIN` at STORED. Fulfilment is
+> order-owned (`OrderFulfilment`), and a DIRECT order auto-closes at the pack step while a TRANSPORT
+> order routes staging→dock→ship. See [[Flow — Order & Fulfilment]] and
+> [[ADR-021 — Fulfilment Relocates Stock by Transfer; FG Issues Out at Delivery, Extras Land in the Warehouse]] ·
+> [[ADR-030 — Fulfilment Is Order-Owned; the Worker Hands Off at Staging, Transportation Owns Delivery]] ·
+> [[ADR-045 — Transportation Is an Optional Fulfilment Path; a DIRECT Order Closes at Packing, Keyed by a Fulfilment Mode]].
+
 ## 5. Picks — the stock contribution
 
 A `PickingRequest` with a `demand_id` satisfies a demand from existing stock (an ISSUE), counting toward `fulfilled`. A demand-satisfy pick (`ref_type = PRODUCTION_DEMAND`) reserves the stock into a **COMMITTED** location. This lets an order or WIP close from stock with **no token run** — the explicit, documented "satisfy from stock" path (the principle of [[ADR-004 — Demand May Be Satisfied From Stock Via Picking, Not Only Production]], realised as a contribution under ADR-005). Component-into-pool picks (`ref_type = PRODUCTION_RUN`) feed a run's working location.
@@ -76,7 +85,11 @@ A `PickingRequest` with a `demand_id` satisfies a demand from existing stock (an
 
 Produced output parks at its stage's floor. Moving it onward — floor→`WH-MAIN` or floor→floor — is a **manual** `PickingRequest` TRANSFER; there is no auto-routing engine. Packing issues an order's FG **location-agnostically** (from wherever it sits), so a manual transfer is organisational, not a hard gate.
 
-> **⚠ Known defect, not a design intent (noted 2026-07-26).** That location-agnostic issue is the bug [[ADR-021 — Fulfilment Relocates Stock by Transfer; FG Issues Out at Delivery, Extras Land in the Warehouse]] was written to fix, and ADR-021 is **not built**. `fulfill_order` walks the item's balances oldest-first across *every* location, so any order finishing packing can issue stock out of a worker's EMPLOYEE location or another production's staged floor. Safe only while every location is either the warehouse or a worker's hands — adding a hold floor (cold room, QC quarantine) makes it wrong. See [[Extensibility Audit — 2026-07-26]] §2.10 and [[Extensibility Fix Plan]] A11.
+> **Resolved (was a known defect as of 2026-07-26).** The old location-agnostic packing issue was
+> the bug [[ADR-021 — Fulfilment Relocates Stock by Transfer; FG Issues Out at Delivery, Extras Land in the Warehouse]]
+> was written to fix — **now built**. Packing transfers FG to STAGING and the stock exit moved to
+> DELIVERED (per the note in §4). The historical audit/fix-plan notes were archived under
+> `01-Architecture/Production/_archive/`.
 
 ## 7. Status — two spines, split at `demand.done` (ADR-011)
 
